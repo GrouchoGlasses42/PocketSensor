@@ -364,6 +364,7 @@ reg  [3:0] err      = E_NONE;
 reg  [8:0] err_pc   = 9'd0;
 reg  [3:0] retries  = 4'd0;
 reg [13:0] tries    = 14'd0;
+reg  [1:0] boot_tries = 2'd0;  // extra CMD_RST_EFU sent since enable
 reg [15:0] t0_ms    = 16'd0;   // start of the current timeout
 reg [15:0] tilt_t0  = 16'd0;   // last tilt sample request
 reg [11:0] flush_n  = 12'd0;
@@ -484,6 +485,7 @@ always @(posedge clk) begin
         run_req    <= 1'b0;
         abort      <= 1'b0;
         retries    <= 4'd0;
+        boot_tries <= 2'd0;
         tilt_valid <= 1'b0;
         tilt_count <= 16'd0;
         tilt_timeouts <= 8'd0;
@@ -543,6 +545,7 @@ always @(posedge clk) begin
             SC_END: begin
                 state     <= S_RUN;
                 retries   <= 4'd0;
+                boot_tries <= 2'd0;
                 tilt_t0   <= now_ms;
                 q         <= Q_SERVE;
             end
@@ -588,10 +591,18 @@ always @(posedge clk) begin
         end
 
         // TITLE: wait until the title does (arg[7] = 1) or does not (0) read
-        // "EV", polling every ms; after arg[6:0] * 64 ms carry on regardless
+        // "EV", polling every ms; after arg[6:0] * 64 ms carry on regardless.
+        // CMD_RST_EFU is lost while the cart powers up, and in game mode (locked
+        // registers). So while waiting for "EV" (normally there in ~0.6 s),
+        // unlock and restart the script every 2 s, up to three times, before
+        // the full wait.
         Q_TT_CHK: begin
             if ((op_rdata == 16'h5645) == cnt[7] || tries[12:6] == cnt[6:0]) begin
                 q <= Q_FETCH0;
+            end else if (cnt[7] && boot_tries != 2'd3 && tries[12:6] == 7'd32) begin
+                boot_tries <= boot_tries + 2'd1;
+                pc         <= 9'd0;
+                bus(OP_RWR, R_CMODE, 16'h00AD, Q_FETCH0);
             end else begin
                 tries <= tries + 14'd1;
                 q     <= Q_TT_WAIT;

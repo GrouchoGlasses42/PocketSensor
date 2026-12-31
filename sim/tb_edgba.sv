@@ -179,6 +179,34 @@ initial begin
     wait (dut.gave_up);
     check(dut.retries == 3 && dut.state == 2'd3, "gives up after 3 retries, slot released");
 
+    // 6. cart powered after the bridge started: the lost boot key is sent again
+    begin : late_power
+        integer n, late, t0;
+        for (n = 0; n < 3; n = n + 1) begin
+            late = (n == 0) ? 100 : (n == 1) ? 1500 : 5000;      // ms
+            enable = 0; repeat (10) @(posedge clk);
+            powered = 0; boot1 = 1; launched = 0; cmode = 0; boot_reads = 0; boot_keys = 0;
+            enable = 1; t0 = dut.now_ms;
+            repeat (late * 100) @(posedge clk);
+            powered = 1;
+            wait (ready || dut.state == 2'd3); @(posedge clk);
+            $display("power %0d ms late: running after %0d ms", late, dut.now_ms - t0);
+            check(ready && boot_keys == 1 && dut.now_ms - t0 < late + 3500, "late cart power: launched by the next boot key");
+        end
+    end
+
+    // 7. relaunch while the cart is still in game mode
+    begin : relaunch
+        integer t0;
+        enable = 0; repeat (10) @(posedge clk);
+        launched = 0; boot_keys = 0;
+        check(cmode == 8'hAA, "cart in game mode before the relaunch");
+        enable = 1; t0 = dut.now_ms;
+        wait (ready || dut.state == 2'd3); @(posedge clk);
+        $display("relaunch from game mode: running after %0d ms", dut.now_ms - t0);
+        check(ready && launched && boot_keys == 1 && dut.now_ms - t0 < 3500, "relaunch from game mode");
+    end
+
     check(bus_conflicts == 0, "no bus contention");
     check(load_writes == 0, "no cart writes while menu.dat loads");
     $display("DONE fails=%0d conflicts=%0d", fails, bus_conflicts);

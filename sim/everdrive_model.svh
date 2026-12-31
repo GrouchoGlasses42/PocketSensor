@@ -4,6 +4,7 @@
 integer boot_reads = 40;         // SYSSTAT reads before the MCU is "ready"
 reg     strobe = 0;
 reg [7:0] cmode = 8'h00;
+reg powered = 1;                 // 0: every access is ignored, reads float high
 reg boot1 = 1;                   // power-on boot ROM: only the FIFO listens
 reg reloading = 0;               // menu.dat being loaded: the bus reads 0000
 reg mcu_busy = 0;                // after CMD_RST_EFU: FIFO ignored, registers still answer
@@ -64,7 +65,7 @@ task automatic fifo_write(input [7:0] b);
     integer need, k;
     begin
         // ed_fifo_flush writes zeros before a frame; drop bytes until the key
-        if (mcu_busy) begin
+        if (mcu_busy || !powered) begin
         end else if (cmd_len == 0 && b != 8'h2B) begin
         end else if (cmd_len == 1 && b != 8'hD4) begin
             cmd_len = 0;
@@ -121,7 +122,8 @@ always @(negedge cs_n) begin rom_latch = ad_bus; rom_hi = ahi_bus; end
 always @(negedge rd_n) begin
     if (!cs_n) begin
         cart_ad = 16'hFFFF;
-        if (reloading) begin
+        if (!powered) begin
+        end else if (reloading) begin
             cart_ad = 16'h0000;
         end else if (rom_hi == 8'h00 && rom_latch == 16'h0050) begin
             cart_ad = boot1 ? 16'h4F42 : (cmode == 8'hAA) ? 16'h4553 : 16'h5645;   // BO / SE / EV
@@ -155,7 +157,7 @@ always @(posedge rd_n) begin cart_ad_en = 0; cart_dq_en = 0; end
 always @(posedge wr_n) begin
     if (!cs_n && reloading) load_writes = load_writes + 1;
     if (!cs_n) begin
-        if (rom_hi == 8'h00 && rom_latch == 16'h0047) begin if (!boot1) cmode = ad_bus[7:0]; end
+        if (rom_hi == 8'h00 && rom_latch == 16'h0047) begin if (!boot1 && powered) cmode = ad_bus[7:0]; end
         else if ((regs_on || boot1) && rom_latch == 16'h0040) fifo_write(ad_bus[7:0]);
         else if (!regs_on && rom_latch == 16'h0063) gpio_dir = ad_bus[3:0];
         else if (!regs_on && rom_latch == 16'h0064) gpio_rd_en = ad_bus[0];

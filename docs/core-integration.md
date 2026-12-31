@@ -60,6 +60,10 @@ Set bit 30 of `cartridge_adapter` in `core.json` to 1.
 The Pocket then supplies power to the slot when a game starts from the SD card.
 If bit 30 is 0, the cartridge can have no power, and the sensors do not operate.
 
+The Pocket supplies this power at the end of the core reset (`reset_n` = 1).
+Set `enable` to 1 only when `reset_n` is 1.
+If `enable` is 1 before that, the cartridge does not receive the first command, and the start is slow.
+
 ## Use the tilt data
 
 1. Set `cfg_tilt` to 1 for a tilt game.
@@ -87,6 +91,7 @@ The script `tools/gen_script.py` contains the sequence.
 | Event | Time |
 | --- | --- |
 | Usual start | 0.6 s to 0.7 s |
+| Time before the start command is sent again, if there is no reply (maximum 3 times) | 2 s |
 | Time between two attempts | 2 s |
 | Maximum number of attempts | 4 |
 | Time before `gave_up` when there is no cartridge | Approximately 90 s (calculated) |

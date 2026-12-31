@@ -24,6 +24,16 @@ The cartridge stays in the cartridge slot and supplies the tilt and rotation dat
 | WarioWare: Twisted! | GBA | Rotation |
 | Kirby Tilt 'n' Tumble | GBC | Tilt |
 
+## Cores
+
+| Core | Games | Status |
+| --- | --- | --- |
+| [GBC and GBGBC](https://github.com/GrouchoGlasses42/openfpga-GBC) by GrouchoGlasses42 | Kirby Tilt 'n' Tumble | Version 1.8.0 and later |
+| [GBC Plus](https://github.com/florianalber/gbc-plus) by florianalber | Kirby Tilt 'n' Tumble | Pull request |
+| [GBA](https://github.com/mincer-ray/openfpga-GBA) by mincer-ray | The three GBA games | Pull request |
+
+A core with the status "Pull request" does not have PocketSensor in its releases at this time.
+
 ## Operation
 
 1. The core reads the game code and finds a game that uses a sensor.
@@ -49,8 +59,6 @@ These items were tested on an Analogue Pocket with EverDrive firmware 26.1026:
 
 - The four games in the table.
 - Tilt and rotation at the same time.
-
-The cores that use PocketSensor are test versions at this time.
 
 ## Licenses
 

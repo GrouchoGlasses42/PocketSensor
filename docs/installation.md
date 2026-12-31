@@ -4,13 +4,13 @@
 
 - An Analogue Pocket.
 - An EverDrive GBA PRO with a microSD card.
-- A core that has the **Sensor Cart (EverDrive)** setting.
+- A core that has PocketSensor. Refer to the list in [README.md](../README.md).
 - The game file.
 
 ## Prepare the EverDrive
 
 1. Connect the EverDrive microSD card to your computer.
-2. Copy `rom/pocketsensor.gba` to the root of the card.
+2. Copy `pocketsensor.gba` to the root of the card.
 3. Eject the card, and put it in the EverDrive.
 
 **CAUTION: Do not change the name of the file, and do not put it in a folder. The core cannot find it if you do.**
@@ -28,8 +28,12 @@
 2. Put the EverDrive in the cartridge slot.
 3. Set the Pocket to on.
 4. Start the core.
-5. Make sure that **Sensor Cart (EverDrive)** is **On** in the core settings.
-6. Load the game from the Pocket SD card.
+5. Load the game from the Pocket SD card.
+6. Make sure that the sensor is on in the core settings:
+   - GBA core: **Sensor Cart (EverDrive)** is **On**.
+   - GBC cores: **Tilt Sensitivity %** is not 0.
+
+The default settings are correct. The sensor starts less than 5 seconds after the game.
 
 **NOTE:** Do not use **Play Cartridge** with the EverDrive. The core cannot start the EverDrive menu.
 
@@ -44,19 +48,19 @@
 
 ## Settings for Kirby Tilt 'n' Tumble
 
-The GBC core has these settings:
+**Tilt Sensitivity %** changes the effect of the tilt:
 
-| Setting | Function |
+| Value | Effect |
 | --- | --- |
-| **Tilt Sensitivity %** | Changes the effect of the tilt. The value 100 is equal to the original cartridge. |
-| **Invert Tilt X** | Changes left to right, and right to left. |
-| **Invert Tilt Y** | Changes up to down, and down to up. |
-| **Swap Tilt Axes** | Exchanges the two axes. |
+| 100 | The default. It is equal to the original cartridge. |
+| Less than 100 | You must tilt the Pocket more. |
+| More than 100 | You must tilt the Pocket less. |
+| 0 | The core does not use the sensor. |
 
 ## If a game does not move
 
 1. Make sure that `pocketsensor.gba` is in the root of the EverDrive microSD card.
-2. Make sure that **Sensor Cart (EverDrive)** is **On**.
+2. Make sure that the sensor is on in the core settings.
 3. Set the Pocket to off, then set it to on. Start the game again.
 4. For Yoshi's Universal Gravitation, do the calibration in the game options.
 5. For WarioWare: Twisted!, turn the Pocket. Do not tilt it.
