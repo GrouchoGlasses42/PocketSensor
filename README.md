@@ -23,12 +23,17 @@ The cartridge stays in the cartridge slot and supplies the tilt and rotation dat
 | Koro Koro Puzzle Happy Panechu! | GBA | Tilt |
 | WarioWare: Twisted! | GBA | Rotation |
 | Kirby Tilt 'n' Tumble | GBC | Tilt |
+| Zapper games, for example Duck Hunt | NES | Tilt, to aim |
+
+The Zapper is a light gun, and the original Zapper games do not use a tilt sensor.
+The NES core changes the tilt into the aim of the Zapper.
 
 ## Cores
 
 | Core | Games | Status |
 | --- | --- | --- |
 | [GBC and GBGBC](https://github.com/GrouchoGlasses42/openfpga-GBC) by GrouchoGlasses42 | Kirby Tilt 'n' Tumble | Version 1.8.0 and later |
+| [NES](https://github.com/GrouchoGlasses42/openfpga-NES) by GrouchoGlasses42 | Zapper games | Version 1.3.0 and later |
 | [GBC Plus](https://github.com/florianalber/gbc-plus) by florianalber | Kirby Tilt 'n' Tumble | Pull request |
 | [GBA, sensor build](https://github.com/GrouchoGlasses42/openfpga-GBA/releases) by GrouchoGlasses42 | The three GBA games | Version 2.0.0-sensor.1 and later |
 | [GBA](https://github.com/mincer-ray/openfpga-GBA) by mincer-ray | The three GBA games | Pull request |
@@ -37,7 +42,7 @@ A core with the status "Pull request" does not have PocketSensor in its releases
 
 ## Operation
 
-1. The core reads the game code and finds a game that uses a sensor.
+1. The core reads the game code and finds a game that uses a sensor. The NES core uses the **Use Zapper** setting as an alternative.
 2. The core starts `pocketsensor.gba` on the EverDrive. This step takes less than 1 second.
 3. The EverDrive sets its sensors to on.
 4. The core reads the sensors and gives the data to the game.
@@ -58,7 +63,8 @@ The EverDrive must start a file before it sets its sensors to on, and this file 
 
 These items were tested on an Analogue Pocket with EverDrive firmware 26.1026:
 
-- The four games in the table.
+- The three GBA games and Kirby Tilt 'n' Tumble.
+- Duck Hunt.
 - Tilt and rotation at the same time.
 
 ## Licenses

@@ -32,8 +32,10 @@
 6. Make sure that the sensor is on in the core settings:
    - GBA core: **Sensor Cart (EverDrive)** is **On**.
    - GBC cores: **Tilt Sensitivity %** is not 0.
+   - NES core: **Use Zapper** is **On**, and **Tilt Sensitivity %** is not 0.
 
-The default settings are correct. The sensor starts less than 5 seconds after the game.
+For the GBA and GBC cores, the default settings are correct. For the NES core, set **Use Zapper** to **On**.
+The sensor starts some seconds after the game.
 
 **NOTE:** Do not use **Play Cartridge** with the EverDrive. The core cannot start the EverDrive menu.
 
@@ -45,6 +47,7 @@ The default settings are correct. The sensor starts less than 5 seconds after th
 | Koro Koro Puzzle | Tilt the Pocket in all directions. |
 | WarioWare: Twisted! | Turn the Pocket as you turn a steering wheel. Tilt has no effect. |
 | Kirby Tilt 'n' Tumble | Tilt the Pocket in all directions. Move it up quickly to jump. |
+| Zapper games | Turn the Pocket as you turn a steering wheel to aim left and right. Tilt its top edge to aim up and down. |
 
 ## Settings for Kirby Tilt 'n' Tumble
 
@@ -56,6 +59,17 @@ The default settings are correct. The sensor starts less than 5 seconds after th
 | Less than 100 | You must tilt the Pocket more. |
 | More than 100 | You must tilt the Pocket less. |
 | 0 | The core does not use the sensor. |
+
+## Aim the Zapper
+
+1. Hold the Pocket in the position that you will use in the game.
+2. Do not move the Pocket for some seconds. This position becomes the center of the screen.
+3. Tilt the Pocket to move the reticle.
+4. Push A to shoot.
+5. Push R to make the position of the Pocket the center again.
+
+You can also use the D-pad to move the reticle.
+**Tilt Sensitivity %** changes the distance that the reticle moves. At 0, the core does not use the sensor.
 
 ## If a game does not move
 
