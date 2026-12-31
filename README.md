@@ -30,6 +30,7 @@ The cartridge stays in the cartridge slot and supplies the tilt and rotation dat
 | --- | --- | --- |
 | [GBC and GBGBC](https://github.com/GrouchoGlasses42/openfpga-GBC) by GrouchoGlasses42 | Kirby Tilt 'n' Tumble | Version 1.8.0 and later |
 | [GBC Plus](https://github.com/florianalber/gbc-plus) by florianalber | Kirby Tilt 'n' Tumble | Pull request |
+| [GBA, sensor build](https://github.com/GrouchoGlasses42/openfpga-GBA/releases) by GrouchoGlasses42 | The three GBA games | Version 2.0.0-sensor.1 and later |
 | [GBA](https://github.com/mincer-ray/openfpga-GBA) by mincer-ray | The three GBA games | Pull request |
 
 A core with the status "Pull request" does not have PocketSensor in its releases at this time.
